@@ -6,9 +6,9 @@ A tiny Mac menu bar app that quits an app when you close its last window. Red cr
 last window's gone, so is the app. Like Windows, basically.
 
 I used RedQuits for years, but it's Intel-only, and Rosetta's on its
-way out after macOS 27. Swift Quit was the obvious replacement, except it waits for a "window closed" signal that
-macOS 26 doesn't send any more, so it just sits there. So I wrote my own. Exeunt doesn't wait for that signal: it counts
-an app's windows just before you click or press Cmd+W, counts them again just after, and if there were some and now
+way out after macOS 27. Swift Quit was the obvious replacement, except it listens for a "window closed" notification on
+each window, and on macOS 26 that never turns up (it still does if you watch the whole app, just not the window), so it
+just sits there. So I wrote my own. Exeunt doesn't wait to be told: it counts an app's windows just before you click or press Cmd+W, counts them again just after, and if there were some and now
 there are none, it quits the app.
 
 <p align="center"><img src="art/screenshot-setup.png" width="420" alt="Exeunt's setup checklist, with Accessibility and open at login ticked green"> <img src="art/screenshot-settings.png" width="420" alt="Exeunt's settings window"></p>
