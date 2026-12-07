@@ -40,10 +40,10 @@ final class Settings: ObservableObject {
         list = defaults.stringArray(forKey: "list") ?? []
         showIcon = defaults.bool(forKey: "showIcon")
         hasQuitAnApp = defaults.bool(forKey: "hasQuitAnApp")
-        // Launch at login is on by default: register once, on first run.
-        if live, !defaults.bool(forKey: "registeredLogin") {
-            defaults.set(true, forKey: "registeredLogin")
-            try? SMAppService.mainApp.register()
+        // Launch at login is on unless the user turned it off: put the item back whenever macOS has lost it.
+        // requiresApproval means it was switched off in System Settings, so that is left alone.
+        if live, !defaults.bool(forKey: "loginOptOut"), [.notRegistered, .notFound].contains(SMAppService.mainApp.status) {
+            do { try SMAppService.mainApp.register() } catch { NSLog("Exeunt: login item register failed: \(error)") }
         }
         launchAtLogin = live ? SMAppService.mainApp.status == .enabled : true
     }

@@ -69,8 +69,10 @@ final class Windows {
             w.center()
             window = w
         }
-        NSApp.activate(ignoringOtherApps: true)
+        // activate(ignoringOtherApps:) is ignored since macOS 14, which left the window behind others
+        if #available(macOS 14, *) { NSApp.activate() } else { NSApp.activate(ignoringOtherApps: true) }
         window?.makeKeyAndOrderFront(nil)
+        window?.orderFrontRegardless()
     }
 
     func close() { window?.close() }
