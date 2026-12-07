@@ -1,0 +1,19 @@
+README.md
+  s_191a776c70e690::t_4a82eda2f8a66c 9-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "0d63748feab33855358523ce98e9833b29ca9152",
+  "prompts": {},
+  "sessions": {
+    "s_191a776c70e690": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "48a0e67b-c898-491a-a04d-0c7aa64cbb0a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Naval Bhandari <navs92@hotmail.com>"
+    }
+  }
+}
