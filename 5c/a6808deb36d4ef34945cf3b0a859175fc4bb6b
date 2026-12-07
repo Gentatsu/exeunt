@@ -1,0 +1,27 @@
+Exeunt/ExeuntApp.swift
+  s_f6b8a58d9f0f6b::t_5518c8c4990a06 72,75
+  s_f6b8a58d9f0f6b::t_a4e270d24cb6b1 73
+Exeunt/Settings.swift
+  s_f6b8a58d9f0f6b::t_30a0b3e450b8e4 45
+  s_f6b8a58d9f0f6b::t_5518c8c4990a06 43-44,46
+tools/gen_xcodeproj.py
+  s_f6b8a58d9f0f6b::t_5518c8c4990a06 23
+Exeunt.xcodeproj/project.pbxproj
+  s_f6b8a58d9f0f6b::t_fc3f1f0e53dd8a 144,162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "5ca6808deb36d4ef34945cf3b0a859175fc4bb6b",
+  "prompts": {},
+  "sessions": {
+    "s_f6b8a58d9f0f6b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8f1fac1b-eb30-473e-9031-c92eac660c96",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Naval Bhandari <navs92@hotmail.com>"
+    }
+  }
+}
