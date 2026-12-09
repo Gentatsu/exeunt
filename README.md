@@ -11,6 +11,9 @@ each window, and on macOS 26 that never turns up (it still does if you watch the
 just sits there. So I wrote my own. Exeunt doesn't wait to be told: it counts an app's windows just before you click or press Cmd+W, counts them again just after, and if there were some and now
 there are none, it quits the app.
 
+Want the rest of Windows on your Mac too? [Ginnel](https://ginnel.onibaku.co.uk) adds a taskbar, a Start menu, Alt-Tab
+between windows, Win+arrow snapping and PC-style keys, with Exeunt's quit-on-close built in (paid, 14-day free trial).
+
 <p align="center"><img src="art/screenshot-setup.png" width="420" alt="Exeunt's setup checklist, with Accessibility and open at login ticked green"> <img src="art/screenshot-settings.png" width="420" alt="Exeunt's settings window"></p>
 
 ## Install
