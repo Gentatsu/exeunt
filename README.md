@@ -18,7 +18,7 @@ between windows, Win+arrow snapping and PC-style keys, with Exeunt's quit-on-clo
 
 ## Install
 
-1. Grab `Exeunt-1.1.1.dmg` from [Releases](https://github.com/Gentatsu/exeunt/releases/latest). It's signed and
+1. Grab `Exeunt-1.1.2.dmg` from [Releases](https://github.com/Gentatsu/exeunt/releases/latest). It's signed and
    notarised, so it opens without any right-click dance.
 2. Drag Exeunt into Applications and open it.
 3. It opens a little setup checklist: give it Accessibility access, leave it opening at login, then close a TextEdit

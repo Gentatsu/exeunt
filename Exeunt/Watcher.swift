@@ -5,7 +5,7 @@ import ApplicationServices
 ///
 /// AX "window destroyed" notifications don't fire on macOS 26, so instead: count the app's standard windows just
 /// before a possible close (mouse-down, Cmd pressed) and again just after (mouse-up, Cmd+W). Windows before and none
-/// after means the last one closed.
+/// after, on any Space, means the last one closed.
 final class Watcher {
     static let shared = Watcher()
     private var monitor: Any?
@@ -31,22 +31,28 @@ final class Watcher {
 
     private func snapshot(_ pid: pid_t?) {
         guard let pid, let app = NSRunningApplication(processIdentifier: pid), app.activationPolicy == .regular,
-              Settings.shared.enabled, let count = Self.standardWindowCount(pid) else { before = nil; return }
+              Settings.shared.enabled, let count = WindowReading(pid: pid).standard else { before = nil; return }
         before = (pid, count)
     }
 
     private func checkSoon() {
         guard let before, before.count > 0 else { return }
-        // Give the window time to close, or the app time to open a replacement.
+        check(before.pid, windowsBefore: before.count, looksLeft: 4)
+    }
+
+    /// Looks after half a second, to give the window time to close or the app time to open a replacement, and again
+    /// while a window is neither listed nor gone.
+    private func check(_ pid: pid_t, windowsBefore: Int, looksLeft: Int) {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
-            guard let app = NSRunningApplication(processIdentifier: before.pid), !app.isTerminated else { return }
-            let after = Self.standardWindowCount(before.pid)
+            guard let self, let app = NSRunningApplication(processIdentifier: pid), !app.isTerminated else { return }
+            let after = WindowReading(pid: pid)
             // Keep the count current, so a second Cmd+W with Cmd still held compares against the right number.
-            if let after, self?.before?.pid == before.pid { self?.before = (before.pid, after) }
-            if Settings.shared.policy.shouldQuit(bundleID: app.bundleIdentifier, windowsBefore: before.count,
-                                                 windowsAfter: after) {
+            if let count = after.standard, !after.isChanging, self.before?.pid == pid { self.before = (pid, count) }
+            if Settings.shared.policy.shouldQuit(bundleID: app.bundleIdentifier, windowsBefore: windowsBefore, after: after) {
                 Self.quit(app)
                 if !Settings.shared.hasQuitAnApp { Settings.shared.hasQuitAnApp = true }
+            } else if after.isChanging, looksLeft > 1 {
+                self.check(pid, windowsBefore: windowsBefore, looksLeft: looksLeft - 1)
             }
         }
     }
@@ -63,18 +69,6 @@ final class Watcher {
               let element else { return nil }
         var pid: pid_t = 0
         return AXUIElementGetPid(element, &pid) == .success ? pid : nil
-    }
-
-    static func standardWindowCount(_ pid: pid_t) -> Int? {
-        var value: CFTypeRef?
-        let err = AXUIElementCopyAttributeValue(AXUIElementCreateApplication(pid), kAXWindowsAttribute as CFString, &value)
-        if err == .noValue { return 0 }
-        guard err == .success, let windows = value as? [AXUIElement] else { return nil }
-        return windows.filter { window in
-            var subrole: CFTypeRef?
-            AXUIElementCopyAttributeValue(window, kAXSubroleAttribute as CFString, &subrole)
-            return subrole as? String == kAXStandardWindowSubrole
-        }.count
     }
 
     /// Presses the app's own Quit menu item. `terminate()` sends an Apple Event, which under the hardened runtime
